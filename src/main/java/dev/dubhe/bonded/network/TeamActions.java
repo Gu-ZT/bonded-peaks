@@ -1,10 +1,11 @@
 package dev.dubhe.bonded.network;
 
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.logging.LogUtils;
 import dev.dubhe.bonded.team.TeamManager;
 import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -58,13 +59,10 @@ final class TeamActions {
         }
         boolean success;
         try {
-            success = server.getCommands().getDispatcher().execute(command, source) > 0;
+            success = executeCommand(server, source, command);
             if (success && action.kind() == TeamAction.Kind.DISBAND) {
-                success = server.getCommands().getDispatcher().execute("bondedpeaks confirm", source) > 0;
+                success = executeCommand(server, source, "bondedpeaks confirm");
             }
-        } catch (CommandSyntaxException exception) {
-            feedback.message = Component.translatable("screen.bonded_peaks.invalid_action");
-            success = false;
         } catch (RuntimeException exception) {
             LogUtils.getLogger().error("Team UI action {} failed for player {} in team {}", action.kind(), player.getUUID(), team, exception);
             feedback.message = Component.translatable("command.failed");
@@ -72,6 +70,15 @@ final class TeamActions {
         }
         context.reply(new TeamReply(action.requestId(), success, feedback.message));
         TeamPackets.sendSnapshot(player, context);
+    }
+
+    private static boolean executeCommand(MinecraftServer server, CommandSourceStack source, String command) {
+        boolean[] succeeded = {false};
+        server.getCommands().performPrefixedCommand(
+            source.withCallback((ok, result) -> succeeded[0] = ok && result > 0),
+            command
+        );
+        return succeeded[0];
     }
 
     private static final class Feedback implements CommandSource {

@@ -195,11 +195,11 @@ final class TeamFormScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, this.width, this.height, 0xC0081018);
         graphics.fill(this.left - 1, this.top - 1, this.left + this.formWidth + 1, this.top + this.formHeight + 1, 0xFF53656C);
         graphics.fill(this.left, this.top, this.left + this.formWidth, this.top + this.formHeight, 0xFF18252F);
@@ -214,7 +214,7 @@ final class TeamFormScreen extends Screen {
             graphics.textWithWordWrap(this.font, feedback, this.left + 16, this.top + this.formHeight - 64, this.formWidth - 32, 0xFFE2B5A8, false);
             graphics.disableScissor();
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

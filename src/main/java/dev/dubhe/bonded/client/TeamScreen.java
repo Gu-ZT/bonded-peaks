@@ -329,11 +329,11 @@ final class TeamScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, this.width, this.height, 0xB0081018);
         graphics.fill(this.left - 1, this.top - 1, this.right() + 1, this.bottom() + 1, 0xFF53656C);
         graphics.fill(this.left, this.top, this.right(), this.bottom(), 0xF018252F);
@@ -362,7 +362,7 @@ final class TeamScreen extends Screen {
             int statusWidth = this.snapshot.name().isEmpty() ? this.panelWidth - 24 : this.panelWidth - 150;
             this.label(graphics, this.status, this.left + 12, this.bottom() - 24, statusWidth, MUTED);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     private void drawMember(GuiGraphicsExtractor graphics) {

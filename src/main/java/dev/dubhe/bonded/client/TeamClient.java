@@ -1,7 +1,6 @@
 package dev.dubhe.bonded.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.dubhe.bonded.BondedPeaks;
 import dev.dubhe.bonded.network.TeamAction;
 import dev.dubhe.bonded.network.TeamPackets;
@@ -70,7 +69,7 @@ public final class TeamClient {
 
     @SubscribeEvent
     public static void registerCommands(RegisterClientCommandsEvent event) {
-        event.getDispatcher().register(LiteralArgumentBuilder.<net.minecraft.commands.CommandSourceStack>literal("bpui")
+        event.getDispatcher().register(net.minecraft.commands.Commands.literal("bpui")
             .executes(context -> {
                 Minecraft.getInstance().schedule(TeamClient::open);
                 return 1;

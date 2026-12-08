@@ -1,7 +1,6 @@
 package dev.dubhe.bonded.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.dubhe.bonded.team.Team;
@@ -11,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
@@ -34,7 +34,7 @@ public final class BondedPeaksCommands {
                 .then(
                     Commands.literal("create")
                         .then(
-                            Commands.argument("name", StringArgumentType.greedyString())
+                            Commands.argument("name", StringArgument.greedyString())
                                 .executes(BondedPeaksCommands::createTeam)
                         )
                 )
@@ -87,14 +87,14 @@ public final class BondedPeaksCommands {
                     Commands.literal("info")
                         .executes(BondedPeaksCommands::showOwnTeamInfo)
                         .then(
-                            Commands.argument("name", StringArgumentType.greedyString())
+                            Commands.argument("name", StringArgument.greedyString())
                                 .executes(BondedPeaksCommands::showNamedTeamInfo)
                         )
                 )
                 .then(
                     Commands.literal("chat")
                         .then(
-                            Commands.argument("message", StringArgumentType.greedyString())
+                            Commands.argument("message", StringArgument.greedyString())
                                 .executes(BondedPeaksCommands::chat)
                         )
                 )
@@ -102,7 +102,7 @@ public final class BondedPeaksCommands {
 
         dispatcher.register(Commands.literal("bp")
             .then(
-                Commands.argument("message", StringArgumentType.greedyString())
+                Commands.argument("message", StringArgument.greedyString())
                     .executes(BondedPeaksCommands::chat))
         );
     }
@@ -117,7 +117,7 @@ public final class BondedPeaksCommands {
     private static int createTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         TeamManager manager = TeamManager.get(context.getSource().getServer());
-        String teamName = StringArgumentType.getString(context, "name");
+        String teamName = StringArgument.getString(context, "name");
         NameAndId owner = nameAndId(player);
 
         try {
@@ -348,7 +348,7 @@ public final class BondedPeaksCommands {
         return BondedPeaksCommands.preprocessTeamAndPlayer(
             context,
             (player, manager, team) -> {
-                String message = StringArgumentType.getString(context, "message");
+                String message = StringArgument.getString(context, "message");
                 Component formatted = Component.translatable(
                     "commands.bonded_peaks.chat.format",
                     team.getName(),

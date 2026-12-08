@@ -29,12 +29,12 @@ final class TeamButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        int border = this.isHoveredOrFocused() ? 0xFFB2D7D5 : 0xFF354A55;
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        int border = this.isHighlighted() ? 0xFFB2D7D5 : 0xFF354A55;
         int fill = this.selected ? 0xFF305954 : this.danger ? 0xFF512F39 : 0xFF22333F;
         if (!this.active) {
             fill = 0xFF202931;
-        } else if (this.isHoveredOrFocused()) {
+        } else if (this.isHighlighted()) {
             fill = this.danger ? 0xFF71434A : 0xFF3B565F;
         }
         graphics.fill(this.getX(), this.getY(), this.getRight(), this.getBottom(), border);
