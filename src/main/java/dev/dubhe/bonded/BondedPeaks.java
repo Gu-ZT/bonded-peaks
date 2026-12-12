@@ -4,6 +4,7 @@ import dev.anvilcraft.lib.v2.integration.IntegrationManager;
 import dev.dubhe.bonded.command.BondedPeaksCommands;
 import dev.dubhe.bonded.network.TeamRosterSync;
 import dev.dubhe.bonded.team.TeamManager;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -43,16 +44,14 @@ public class BondedPeaks {
     }
 
     private static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
-            TeamManager.get(player.level().getServer()).onPlayerLogin(player);
-            TeamRosterSync.sendTo(player);
-        }
+        ServerPlayer player = event.getEntity();
+        TeamManager.get(player.level().getServer()).onPlayerLogin(player);
+        TeamRosterSync.sendTo(player);
     }
 
     private static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
-            TeamManager.get(player.level().getServer()).onPlayerLogout(player);
-        }
+        ServerPlayer player = event.getEntity();
+        TeamManager.get(player.level().getServer()).onPlayerLogout(player);
     }
 
     private static void onServerStopped(ServerStoppedEvent event) {

@@ -30,7 +30,7 @@
 | 项目 | 要求 |
 |---|---|
 | Minecraft | 26.4（声明兼容范围 `[26.4, 26.5)`） |
-| NeoForge | 最低 26.4.0.0-beta，构建使用 26.4.0.0-beta（声明兼容范围 `[26.4.0.0-beta,)`） |
+| NeoForge | 最低 26.4.0.17-beta，构建使用 26.4.0.21-beta（声明兼容范围 `[26.4.0.17-beta,)`） |
 | Java | 构建需要 JDK 25 |
 | 前置依赖 | AnvilLib（network、config、rendering、integration 模块），已通过 JarJar 内嵌，无需单独安装 |
 

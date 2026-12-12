@@ -28,7 +28,7 @@ Current version: `0.0.1` (early development)
 | Item | Requirement |
 |---|---|
 | Minecraft | 26.4 (declared range `[26.4, 26.5)`) |
-| NeoForge | 26.4.0.0-beta or newer; built with 26.4.0.0-beta (declared range `[26.4.0.0-beta,)`) |
+| NeoForge | 26.4.0.17-beta or newer; built with 26.4.0.21-beta (declared range `[26.4.0.17-beta,)`) |
 | Java | JDK 25 required to build |
 | Dependencies | AnvilLib (network, config, rendering, integration modules), bundled via JarJar — no separate install |
 

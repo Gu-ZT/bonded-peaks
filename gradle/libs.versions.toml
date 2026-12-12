@@ -1,11 +1,11 @@
 [versions]
 minecraft = "26.4"
-neoForge = "26.4.0.0-beta"
+neoForge = "26.4.0.21-beta"
 lombokPlugin = "9.2.0"
 lombok = "1.18.44"
 modDevGradle = "2.0.150"
 jsr305 = "3.0.2"
-anvillib = "2.0.1+snapshot.718"
+anvillib = "2.0.1+snapshot.728"
 
 [libraries]
 jspecify = { group = "org.jspecify", name = "jspecify", version = "1.0.0" }
